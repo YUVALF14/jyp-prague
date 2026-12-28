@@ -37,4 +37,4 @@ Open http://localhost:5173/register. Rebuild and restart after edits. Local subm
 
 ## Publication status
 
-The live application runs on Sites with a Cloudflare Worker and D1. This repository contains the version 14 source snapshot. Changes on GitHub do not automatically deploy to production. GitHub Pages alone cannot process registrations. See [DEPLOYMENT.md](DEPLOYMENT.md) before moving hosting. Never commit credentials or applicant records.
+The live application runs on Sites with a Cloudflare Worker and D1. This repository contains the version 14 source snapshot. A scheduled ChatGPT automation checks the `main` branch hourly and attempts to deploy safe runtime changes to the existing public site after validation. This is polling, not an instant push webhook; the first changed deployment has not yet been verified. Database or security-sensitive edits require manual review, and failed checks keep the live version unchanged. GitHub Pages alone cannot process registrations. See [DEPLOYMENT.md](DEPLOYMENT.md) before moving hosting. Never commit credentials or applicant records.
