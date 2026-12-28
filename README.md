@@ -1,28 +1,40 @@
-# Sites Worker ESM starter
+# JYP Prague · Networking Brunch
 
-Use this starter for a static microsite, click counter, or simple internal UI whose state is browser-scoped. It has no dependencies and needs no install.
+[Live website](https://jyp-prague-jan31.lapid-2426.chatgpt.site/) · [Application form](https://jyp-prague-jan31.lapid-2426.chatgpt.site/register) · [Deployment guide](DEPLOYMENT.md)
 
-Edit `worker/index.js`, then publish through the Sites hosting workflow with this starter's build and validation in `commands`.
+![JYP Prague Networking Brunch](worker/share-networking-v3.jpg)
 
-The build copies only `worker/index.js` and `.openai/hosting.json`. Do not add standalone asset files. Embed any essential raster bytes in `worker/index.js` and serve or reference them as a data URL.
+Jewish Young Professionals in Prague. Business, finance, technology and entrepreneurship.
 
-Pass these argument arrays as `commands`:
+## Event and registration
 
-```json
-[
-  ["bash", "scripts/build.sh"],
-  ["node", "scripts/validate-artifact.mjs"]
-]
+- Sunday, 31 January 2027 · Prague · English. Time, venue and fee to be confirmed.
+- The two-step form records applications for individual review. The organising team confirms attendance separately by email. No automated emails are sent by this code.
+- February 14 and 28 are availability options, not confirmed events.
+- The server closes applications at 23:00 UTC on 31 January 2027. Update the cutoff, calendar entry and page together for future events.
+
+## Editing the site
+
+| File | Purpose |
+| --- | --- |
+| [worker/page.html](worker/page.html) | Page content, styles, motion, form and calendar |
+| [worker/index.js](worker/index.js) | HTTP routes, metadata, validation and database writes |
+| [worker/](worker/) | Photos, icons and link previews |
+| [drizzle/](drizzle/) | Ordered database migrations |
+| [scripts/bundle.mjs](scripts/bundle.mjs) | Asset list for the build |
+
+## Local preview
+
+Use Node.js 24 and Bash. No dependency installation required.
+
+```sh
+npm run build
+npm run validate
+npm run dev
 ```
 
-The deterministic build produces:
+Open http://localhost:5173/register. Rebuild and restart after edits. Local submissions disappear on restart.
 
-```text
-dist/
-├── .openai/
-│   └── hosting.json
-└── server/
-    └── index.js
-```
+## Publication status
 
-`dist/server/index.js` is an ES module with a default export containing `fetch(request, env, ctx)`. Edit `worker/index.js`, not the generated file under `dist/`.
+The live application runs on Sites with a Cloudflare Worker and D1. This repository contains the version 14 source snapshot. Changes on GitHub do not automatically deploy to production. GitHub Pages alone cannot process registrations. See [DEPLOYMENT.md](DEPLOYMENT.md) before moving hosting. Never commit credentials or applicant records.
