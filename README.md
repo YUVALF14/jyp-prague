@@ -1,6 +1,6 @@
 # JYP Prague · Networking Brunch
 
-[Live website](https://jyp-prague-jan31.lapid-2426.chatgpt.site/) · [Application form](https://jyp-prague-jan31.lapid-2426.chatgpt.site/register) · [Deployment guide](DEPLOYMENT.md)
+[Live website — GitHub Pages](https://yuvalf14.github.io/jyp-prague/) · [Application form](https://jyp-prague-jan31.lapid-2426.chatgpt.site/register) · [Deployment guide](DEPLOYMENT.md)
 
 ![JYP Prague Networking Brunch](worker/share-networking-v3.jpg)
 
@@ -37,4 +37,4 @@ Open http://localhost:5173/register. Rebuild and restart after edits. Local subm
 
 ## Publication status
 
-The live application runs on Sites with a Cloudflare Worker and D1. This repository contains the version 14 source snapshot. A scheduled ChatGPT automation checks the `main` branch hourly and attempts to deploy safe runtime changes to the existing public site after validation. This is polling, not an instant push webhook; the first changed deployment has not yet been verified. Database or security-sensitive edits require manual review, and failed checks keep the live version unchanged. GitHub Pages alone cannot process registrations. See [DEPLOYMENT.md](DEPLOYMENT.md) before moving hosting. Never commit credentials or applicant records.
+The public landing page is hosted on GitHub Pages at https://yuvalf14.github.io/jyp-prague/. Pushes to `main` trigger GitHub Actions to build and publish from `worker/page.html`; the first deployment succeeded. The application buttons open the existing registration server, which uses Cloudflare D1. No applicant data is stored in this repository. The existing hourly automation is responsible for attempted safe updates to the registration server; GitHub Pages cannot host the database or accept POST registrations. See [DEPLOYMENT.md](DEPLOYMENT.md).
