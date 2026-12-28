@@ -1,0 +1,20 @@
+CREATE TABLE registrations(
+  email TEXT PRIMARY KEY COLLATE NOCASE,
+  name TEXT NOT NULL,
+  age INTEGER NOT NULL,
+  phone TEXT,
+  in_prague TEXT,
+  education TEXT NOT NULL,
+  study TEXT,
+  profession TEXT NOT NULL,
+  sector TEXT,
+  linkedin TEXT,
+  attendance TEXT NOT NULL,
+  goals TEXT NOT NULL,
+  interests TEXT,
+  contribution TEXT,
+  introduction TEXT,
+  followup TEXT,
+  future_updates INTEGER NOT NULL,
+  created TEXT DEFAULT CURRENT_TIMESTAMP
+);
