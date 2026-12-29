@@ -409,7 +409,7 @@ const form=find('form');
 const pages=[...form.querySelectorAll('section')];
 const next=find('#next');
 const inviteButton=find('#shareInvite'),shareFeedback=find('#shareFeedback');
-const inviteUrl=new URL('/register',location.origin).href;
+const inviteUrl='__PUBLIC_ORIGIN__/';
 if(!navigator.share)inviteButton.textContent='Copy invitation link';
 inviteButton.addEventListener('click',async()=>{
   shareFeedback.replaceChildren();
@@ -424,7 +424,7 @@ inviteButton.addEventListener('click',async()=>{
     await navigator.clipboard.writeText(inviteUrl);
     shareFeedback.textContent='Application link copied.';
   }catch{
-    shareFeedback.append('Share this application link:');
+    shareFeedback.append('Share this invitation link:');
     const link=document.createElement('a');
     link.href=inviteUrl;
     link.textContent=inviteUrl;

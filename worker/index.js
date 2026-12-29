@@ -46,14 +46,15 @@ const imageTypes={
   '/favicon.ico':'image/png',
   '/apple-touch-icon.png':'image/png'
 };
-function renderPage(path,publicOrigin){
+function renderPage(path){
+  const publicOrigin='https://jypprague.cz';
   const registration=path!=='/';
   const title=registration?'Apply for JYP Prague Networking Brunch · 31 January 2027':'JYP Prague · Networking Brunch | 31 January 2027';
   const description='Jewish professional network in Prague: business, finance, technology and entrepreneurship. Networking Brunch, 31 January 2027.';
   return assets.html
     .replaceAll('__PAGE_TITLE__',title)
     .replaceAll('__PAGE_DESCRIPTION__',description)
-    .replaceAll('__PAGE_URL__',publicOrigin+(registration?'/register':'/'))
+    .replaceAll('__PAGE_URL__',publicOrigin+(registration?'/register/':'/'))
     .replaceAll('__PUBLIC_ORIGIN__',publicOrigin);
 }
 export default {
@@ -63,7 +64,7 @@ export default {
     if(path==='/register'&&request.method==='POST')return register(request,env.DB);
     if(request.method!=='GET'&&request.method!=='HEAD')return new Response(null,{status:405});
     const head=request.method==='HEAD';
-    if(path==='/'||path==='/register'||path==='/register/')return new Response(head?null:renderPage(path,url.origin),{headers:{
+    if(path==='/'||path==='/register'||path==='/register/')return new Response(head?null:renderPage(path),{headers:{
       'Content-Type':'text/html;charset=UTF-8','Referrer-Policy':'no-referrer',
       'X-Content-Type-Options':'nosniff','Cache-Control':'no-cache'
     }});
