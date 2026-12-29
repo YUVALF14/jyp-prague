@@ -29,6 +29,10 @@ The Worker expects a compatible Cloudflare D1 database binding named `DB`. For a
 
 ## Automatic updates to the existing site
 
-A scheduled ChatGPT automation checks `main` hourly and attempts to publish safe runtime changes to the existing site only after build and registration checks. Documentation-only commits do not require publication. Existing production data and D1 binding are preserved; database schema, hosting, security-sensitive changes, or failed checks require manual review. This is scheduled polling, not instant GitHub push deployment, and its first changed deployment has not yet been verified.
+GitHub main is the authoritative source. Pushes build, test, and publish GitHub Pages automatically. A scheduled ChatGPT automation reconciles the existing Sites worker against main hourly. It uses short-lived Site credentials and preserves the existing D1 binding and public URL. A change to main can therefore take until the next successful reconciliation to appear on the worker; the two hosts are not guaranteed to deploy at the same instant.
+
+Each build adds a shared SHA-256 runtime fingerprint in the HTML meta tag `jyp-release`. GitHub Pages also exposes it at `release.txt`. Compare that value against the meta tag on the worker's front page and /register. A match verifies the same runtime inputs; the Pages-specific URL and registration redirect are intentionally different. The shared validator checks registration in an isolated in-memory SQLite database, including required sector and workplace, pending status, duplicate protection and rejection of invalid input. It never uses the production database.
+
+Schema, access or security-sensitive changes require review before hosting publication. Failed checks keep the last working worker deployed and should trigger an alert. If the Sites deployment is blocked, the existing registration endpoint remains available. Do not copy real applicant data into the repository or test environment.
 
 No live registration data, database credentials or private authentication tokens are included. Before migrating production, export existing applications securely, import them into the new database, and verify registration and backups before changing DNS. Never commit registration data to Git.

@@ -23,3 +23,66 @@ assert.equal(
 );
 
 console.log("Artifact is valid ESM and exports default.fetch");
+
+// Registration regression checks against a completely isolated in-memory DB.
+// Never POST synthetic records to the production service.
+const { DatabaseSync } = await import('node:sqlite');
+const { readdirSync, readFileSync } = await import('node:fs');
+const { runtimeFingerprint } = await import('./runtime-fingerprint.mjs');
+const db = new DatabaseSync(':memory:');
+const migrationRoot = resolve(projectRoot, 'drizzle');
+for (const name of readdirSync(migrationRoot).filter(n => n.endsWith('.sql')).sort()) {
+  db.exec(readFileSync(resolve(migrationRoot, name), 'utf8'));
+}
+assert.equal(JSON.parse(manifest).d1, 'DB', 'Existing production database binding must be preserved');
+const env = { DB: { prepare: sql => ({ bind: (...args) => ({ run: () => db.prepare(sql).run(...args) }) }) } };
+const origin = 'https://test.invalid';
+const fetchWorker = (path, init) => workerModule.default.fetch(new Request(origin + path, init), env);
+const nativeDate = globalThis.Date;
+const simulatedNow = nativeDate.parse('2027-01-01T10:00:00Z');
+globalThis.Date = class extends nativeDate {
+  constructor(...args) { super(...(args.length ? args : [simulatedNow])); }
+  static now() { return simulatedNow; }
+};
+try {
+  for (const path of ['/', '/register', '/register/']) {
+    const reply = await fetchWorker(path);
+    assert.equal(reply.status, 200);
+    const html = await reply.text();
+    assert.ok(html.includes('name="jyp-release" content="' + runtimeFingerprint() + '"'));
+    for (const field of ['name','email','profession','workplace','sector','attendance']) {
+      assert.ok(html.includes('name="' + field + '"'), 'Missing registration field: ' + field);
+    }
+    for (const match of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)) {
+      if (match[1].trim() && !match[0].includes('application/ld+json')) new Function(match[1]);
+    }
+  }
+  const sample = {name:'Synthetic test', email:'sync-check@example.invalid', age:30,
+    profession:'Analyst', workplace:'Example', sector:'Finance', attendance:'Yes',
+    interests:[], followup:[], future_updates:'no'};
+  const submit = (body, headers = {'Content-Type':'application/json'}) =>
+    fetchWorker('/register', {method:'POST', headers, body:JSON.stringify(body)});
+  for (const field of ['name','email','profession','workplace','sector','attendance']) {
+    assert.equal((await submit({...sample, [field]:''})).status,400);
+  }
+  assert.equal((await submit({...sample, age:0})).status,400);
+  assert.equal((await submit({...sample, website:'bot'})).status,400);
+  assert.equal((await submit(sample, {'Content-Type':'application/json','Sec-Fetch-Site':'cross-site'})).status,403);
+  assert.equal(db.prepare('SELECT count(*) AS n FROM registrations').get().n,0);
+  const accepted = await submit(sample);
+  assert.equal(accepted.status,200);
+  assert.deepEqual(await accepted.json(),{received:true});
+  assert.equal(db.prepare('SELECT review_status FROM registrations WHERE email=?').get(sample.email).review_status,'pending');
+  assert.equal((await submit({...sample, name:'Duplicate overwrite', future_updates:'yes'})).status,200);
+  const row = db.prepare('SELECT name, future_updates, review_status FROM registrations WHERE email=?').get(sample.email);
+  assert.equal(row.name,sample.name);
+  assert.equal(row.future_updates,0);
+  assert.equal(row.review_status,'pending');
+  assert.equal(db.prepare('SELECT count(*) AS n FROM registrations').get().n,1);
+  assert.equal((await fetchWorker('/registrations')).status,404);
+  assert.equal((await fetchWorker('/api/registrations')).status,404);
+  console.log('Registration regression checks passed: required fields, pending status, duplicates, privacy, and same release fingerprint.');
+} finally {
+  globalThis.Date = nativeDate;
+  db.close();
+}
