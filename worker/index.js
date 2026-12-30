@@ -49,8 +49,8 @@ const imageTypes={
 function renderPage(path){
   const publicOrigin='https://jypprague.cz';
   const registration=path!=='/';
-  const title=registration?'Apply for JYP Prague Networking Brunch · 31 January 2027':'JYP Prague · Networking Brunch | 31 January 2027';
-  const description='Jewish professional network in Prague: business, finance, technology and entrepreneurship. Networking Brunch, 31 January 2027.';
+  const title=registration?'Apply for JYP Prague First Gathering · 31 January 2027':'JYP Prague · First Gathering | 31 January 2027';
+  const description='Jewish professional network in Prague: business, finance, technology and entrepreneurship. First Gathering, 31 January 2027.';
   return assets.html
     .replaceAll('__PAGE_TITLE__',title)
     .replaceAll('__PAGE_DESCRIPTION__',description)
