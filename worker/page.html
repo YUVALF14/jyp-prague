@@ -312,6 +312,35 @@ h1{font-size:clamp(2rem,7.2vw,8rem);line-height:1.08}
 summary:focus-visible{outline-offset:-3px}
 @media(max-width:850px){.split.faq{grid-template-columns:1fr}.team{gap:16px}.foot .contacts{gap:4px 18px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+/* Mobile wordmark, event metadata and paired actions */
+.brand,.joinIdentity{letter-spacing:-.02em;font-kerning:normal;-webkit-text-stroke:.014em currentColor}
+.brand .mark{flex:none}
+.meetingIntro p,.registrationContext{text-wrap:balance}
+.eventLine{white-space:nowrap}
+.eventLine::before{content:" · "}
+#back{min-width:44px;min-height:44px}
+@media(max-width:620px){
+  header .brand{gap:9px;font-size:clamp(1.15rem,5.55vw,1.52rem)}
+  header .mark{width:1.28em;height:1.4em}
+  header .outline{min-height:44px;padding:8px clamp(10px,3vw,16px);font-size:.92rem}
+  .meetingIntro p,.registrationContext{line-height:1.55}
+  .eventLine{display:block}
+  .eventLine::before{content:none}
+  .heroActions{display:grid;grid-template-columns:1fr 54px;gap:10px}
+  .heroActions .cta,.shareInvite{min-height:54px;padding:12px}
+  .shareInvite{display:grid;place-items:center;background:#09162a99;border-color:var(--gold);color:#ffe0ac}
+  .shareInvite::before{content:"";width:22px;height:22px;background:currentColor;clip-path:polygon(47% 60%,47% 14%,28% 33%,22% 27%,50% 0,78% 27%,72% 33%,54% 14%,54% 60%,47% 60%,47% 45%,12% 45%,12% 91%,88% 91%,88% 45%,68% 45%,68% 37%,96% 37%,96% 99%,4% 99%,4% 37%,33% 37%,33% 45%,47% 45%)}
+  .shareInvite{font-size:0}
+  .heroText>p:not(.kicker){text-wrap:balance}
+  .shareFeedback{font-size:.875rem}
+  .team a{min-width:0;overflow-wrap:anywhere}
+  .actions #next{flex:1;padding-inline:12px}
+  .joinIdentity small,#counter{font-size:.8rem}
+  .foot .contacts{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .foot .contacts a{min-height:44px}
+}
+@media(max-width:360px){.inner{padding-inline:16px}.stepbar{margin-inline:-16px;padding-inline:16px}.joinIdentity small,#counter{font-size:.75rem}}
+@media(max-width:620px) and (prefers-reduced-motion:reduce){.heroText{padding-bottom:36px}}
 </style></head>
 <body><a class="skip" href="#evening">Skip to event details</a>
 <div class="hero" id="home">
@@ -329,7 +358,7 @@ summary:focus-visible{outline-offset:-3px}
 </div><div class="heroActions"><button class="cta" data-join>Apply to attend</button><button type="button" class="shareInvite" id="shareInvite">Share invitation</button></div><div class="shareFeedback" id="shareFeedback" role="status" aria-live="polite"></div>
 </main><noscript><p style="padding-bottom:24px">To apply, please enable JavaScript. For questions, email <a href="mailto:yuval@jccprague.cz">Yuval</a> or <a href="mailto:nicole@jccprague.cz">Nicole</a>.</p></noscript></div>
 <button class="motionSwitch" type="button" aria-label="Pause motion" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M4 3H8V17H4ZM12 3H16V17H12Z"/><path class="play" d="M5 2L18 10 5 18Z"/></svg></button></div>
-<section class="wrap meeting" aria-labelledby="evening"><div class="meetingIntro"><h2 id="evening">First Gathering</h2><p>Sunday, 31 January 2027 · Brunch · Prague · English</p></div>
+<section class="wrap meeting" aria-labelledby="evening"><div class="meetingIntro"><h2 id="evening">First Gathering</h2><p>Sunday, 31 January 2027<span class="eventLine">Brunch · Prague · English</span></p></div>
 </section>
 <section class="dark" id="speaker"><div class="wrap split profile">
 <div class="portrait"><img src="/omer.jpg" width="400" height="400" loading="lazy" alt="Portrait of Omer Bohbot"></div>
@@ -359,7 +388,7 @@ summary:focus-visible{outline-offset:-3px}
 <dialog aria-labelledby="heading" id="join"><div class="inner">
 <div class="stepbar"><div class="joinIdentity"><img src="/brand-icon.png" width="37" height="37" alt=""><span>JYP Prague<small>First Gathering</small></span></div><div class="joinTools"><span id="counter" aria-live="polite"></span><button class="close" aria-label="Close application" type="button">×</button></div></div>
 <progress max="2" value="1" aria-label="Application progress"></progress>
-<div class="registrationContext" id="registrationContext">Sunday, 31 January 2027 · Brunch · Prague · English</div>
+<div class="registrationContext" id="registrationContext">Sunday, 31 January 2027<span class="eventLine">Brunch · Prague · English</span></div>
 <h2 tabindex="-1" id="heading"></h2>
 <form novalidate>
 <input name="website" tabindex="-1" hidden autocomplete="off">
@@ -406,6 +435,8 @@ const next=find('#next');
 const inviteButton=find('#shareInvite'),shareFeedback=find('#shareFeedback');
 const inviteUrl='__PUBLIC_ORIGIN__/';
 if(!navigator.share)inviteButton.textContent='Copy invitation link';
+inviteButton.setAttribute('aria-label',inviteButton.textContent);
+inviteButton.title=inviteButton.textContent;
 inviteButton.addEventListener('click',async()=>{
   shareFeedback.replaceChildren();
   if(navigator.share){
@@ -417,7 +448,7 @@ inviteButton.addEventListener('click',async()=>{
   try{
     if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');
     await navigator.clipboard.writeText(inviteUrl);
-    shareFeedback.textContent='Application link copied.';
+    shareFeedback.textContent='Invitation link copied.';
   }catch{
     shareFeedback.append('Share this invitation link:');
     const link=document.createElement('a');
@@ -518,7 +549,7 @@ form.onsubmit=async event=>{
   find('#back').disabled=true;
   next.textContent='Saving…';
   try{
-    const response=await fetch('/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(18000)});
+    const response=await fetch('/register',{credentials:'omit',method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(18000)});
     if(response.status===410){find('#problem').textContent='Applications have closed.';return}
     if(!response.ok||!(await response.json()).received)throw new Error();
     finish(data);

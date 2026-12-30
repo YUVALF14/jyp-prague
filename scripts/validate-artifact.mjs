@@ -69,7 +69,16 @@ try {
   assert.equal((await submit({...sample, website:'bot'})).status,400);
   assert.equal((await submit(sample, {'Content-Type':'application/json','Sec-Fetch-Site':'cross-site'})).status,403);
   assert.equal(db.prepare('SELECT count(*) AS n FROM registrations').get().n,0);
-  const accepted = await submit(sample);
+  const pagesOrigin='https://jypprague.cz';
+  const preflight = origin => fetchWorker('/register',{method:'OPTIONS',headers:{Origin:origin,'Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'content-type'}});
+  const allow = await preflight(pagesOrigin);
+  assert.equal(allow.status,204);
+  assert.equal(allow.headers.get('Access-Control-Allow-Origin'),pagesOrigin);
+  assert.equal((await preflight('https://unrelated.invalid')).status,403);
+  const headers={'Content-Type':'application/json','Sec-Fetch-Site':'cross-site',Origin:pagesOrigin};
+  assert.equal((await submit(sample,{...headers,Origin:'https://unrelated.invalid'})).status,403);
+  const accepted = await submit(sample,headers);
+  assert.equal(accepted.headers.get('Access-Control-Allow-Origin'),pagesOrigin);
   assert.equal(accepted.status,200);
   assert.deepEqual(await accepted.json(),{received:true});
   assert.equal(db.prepare('SELECT review_status FROM registrations WHERE email=?').get(sample.email).review_status,'pending');

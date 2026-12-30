@@ -6,7 +6,7 @@ const limits = {
 };
 async function register(request,db){
   if (new Date() >= new Date('2027-01-31T23:00:00Z')) return new Response('Applications have closed.',{status:410});
-  if(request.headers.get('content-type')!=='application/json' || request.headers.get('Sec-Fetch-Site')==='cross-site') return new Response(null,{status:403});
+  if(request.headers.get('content-type')!=='application/json') return new Response(null,{status:403});
   const body = await request.text();
   if(body.length>10000) return new Response(null,{status:413});
   let data;
@@ -61,7 +61,24 @@ export default {
   async fetch(request,env){
     const url=new URL(request.url);
     const path=url.pathname;
-    if(path==='/register'&&request.method==='POST')return register(request,env.DB);
+    if(path==='/register' && ['POST','OPTIONS'].includes(request.method)){
+      const origin=request.headers.get('Origin');
+      const fromPages=origin==='https://jypprague.cz';
+      if(!fromPages && ((origin && origin!==url.origin) || request.headers.get('Sec-Fetch-Site')==='cross-site')){
+        return new Response(null,{status:403});
+      }
+      if(request.method==='OPTIONS'){
+        if(!fromPages || request.headers.get('Access-Control-Request-Method')!=='POST')return new Response(null,{status:403});
+        return new Response(null,{status:204,headers:{
+          'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST',
+          'Access-Control-Allow-Headers':'Content-Type','Vary':'Origin'
+        }});
+      }
+      const result=await register(request,env.DB);
+      if(fromPages)result.headers.set('Access-Control-Allow-Origin',origin);
+      result.headers.set('Vary','Origin');
+      return result;
+    }
     if(request.method!=='GET'&&request.method!=='HEAD')return new Response(null,{status:405});
     const head=request.method==='HEAD';
     if(path==='/'||path==='/register'||path==='/register/')return new Response(head?null:renderPage(path),{headers:{
