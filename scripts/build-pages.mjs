@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, copyFileSy
 import { join } from 'node:path';
 const origin = 'https://jypprague.cz';
 const registration = 'https://jyp-prague-jan31.lapid-2426.chatgpt.site/register';
-const description = 'Jewish professional network in Prague: business, finance, technology and entrepreneurship. First Gathering, 31 January 2027.';
+const description = 'Jewish professional network in Prague: business, finance, technology and entrepreneurship. First Gathering, 31 January 2027 at 11:30.';
 const title = 'JYP Prague · First Gathering | 31 January 2027';
 const output = 'pages-dist';
 rmSync(output, { recursive: true, force: true });
