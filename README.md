@@ -1,17 +1,17 @@
-# JYP Prague · Networking Brunch
+# JYP Prague · First Gathering
 
 [Live website — GitHub Pages](https://jypprague.cz/) · [Application form](https://jyp-prague-jan31.lapid-2426.chatgpt.site/register) · [Deployment guide](DEPLOYMENT.md)
 
-![JYP Prague Networking Brunch](worker/share-networking-v3.jpg)
+![JYP Prague First Gathering](worker/share-first-gathering-2027-01-30.jpg)
 
 Jewish Young Professionals in Prague. Business, finance, technology and entrepreneurship.
 
 ## Event and registration
 
-- Sunday, 31 January 2027 · Prague · English. Time, venue and fee to be confirmed.
+- Saturday, 30 January 2027 · 11:30 · Beseder Gallery, Prague · English · 350 CZK.
 - The two-step form records applications for individual review. The organising team confirms attendance separately by email. No automated emails are sent by this code.
 - February 14 and 28 are availability options, not confirmed events.
-- The server closes applications at 23:00 UTC on 31 January 2027. Update the cutoff, calendar entry and page together for future events.
+- The server closes applications at 23:00 UTC on 30 January 2027. Update the cutoff, calendar entry and page together for future events.
 
 ## Editing the site
 

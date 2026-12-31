@@ -5,7 +5,7 @@ const limits = {
   goals:1500, contribution:600, introduction:100
 };
 async function register(request,db){
-  if (new Date() >= new Date('2027-01-31T23:00:00Z')) return new Response('Applications have closed.',{status:410});
+  if (new Date() >= new Date('2027-01-30T23:00:00Z')) return new Response('Applications have closed.',{status:410});
   if(request.headers.get('content-type')!=='application/json') return new Response(null,{status:403});
   const body = await request.text();
   if(body.length>10000) return new Response(null,{status:413});
@@ -41,6 +41,7 @@ const imageTypes={
   '/share-launch-v1.jpg':'image/jpeg',
   '/share-network-v2.jpg':'image/jpeg',
   '/share-networking-v3.jpg':'image/jpeg',
+  '/share-first-gathering-2027-01-30.jpg':'image/jpeg',
   '/brand-icon.png':'image/png',
   '/favicon.png':'image/png',
   '/favicon.ico':'image/png',
@@ -49,8 +50,8 @@ const imageTypes={
 function renderPage(path){
   const publicOrigin='https://jypprague.cz';
   const registration=path!=='/';
-  const title=registration?'Apply for JYP Prague First Gathering · 31 January 2027':'JYP Prague · First Gathering | 31 January 2027';
-  const description='Jewish professional network in Prague: business, finance, technology and entrepreneurship. First Gathering, 31 January 2027 at 11:30.';
+  const title=registration?'Apply for JYP Prague First Gathering · 30 January 2027':'JYP Prague · First Gathering | 30 January 2027';
+  const description='Jewish professional network in Prague: business, finance, technology and entrepreneurship. First Gathering, 30 January 2027 at 11:30, Beseder Gallery. Participation fee: 350 CZK.';
   return assets.html
     .replaceAll('__PAGE_TITLE__',title)
     .replaceAll('__PAGE_DESCRIPTION__',description)

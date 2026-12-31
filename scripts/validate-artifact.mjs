@@ -50,9 +50,12 @@ try {
     assert.equal(reply.status, 200);
     const html = await reply.text();
     assert.ok(html.includes('name="jyp-release" content="' + runtimeFingerprint() + '"'));
-    assert.ok(html.includes('31 January 2027 · 11:30'));
-    assert.ok(html.includes('DTSTART:20270131T103000Z'));
+    assert.ok(html.includes('30 January 2027 · 11:30'));
+    assert.ok(html.includes('DTSTART:20270130T103000Z'));
     assert.ok(html.includes('Participation fee'));
+    assert.ok(html.includes('350 CZK'));
+    assert.ok(html.includes('Beseder Gallery'));
+    assert.ok(!html.includes('31 January 2027'));
     for (const field of ['name','email','profession','workplace','sector','attendance']) {
       assert.ok(html.includes('name="' + field + '"'), 'Missing registration field: ' + field);
     }
