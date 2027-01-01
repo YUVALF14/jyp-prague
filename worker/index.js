@@ -41,7 +41,7 @@ const imageTypes={
   '/share-launch-v1.jpg':'image/jpeg',
   '/share-network-v2.jpg':'image/jpeg',
   '/share-networking-v3.jpg':'image/jpeg',
-  '/share-first-gathering-2027-01-30.jpg':'image/jpeg',
+  '/share-networking-brunch-2027-01-30.jpg':'image/jpeg',
   '/brand-icon.png':'image/png',
   '/favicon.png':'image/png',
   '/favicon.ico':'image/png',
@@ -50,8 +50,8 @@ const imageTypes={
 function renderPage(path){
   const publicOrigin='https://jypprague.cz';
   const registration=path!=='/';
-  const title=registration?'Apply for JYP Prague First Gathering · 30 January 2027':'JYP Prague · First Gathering | 30 January 2027';
-  const description='Jewish professional network in Prague: business, finance, technology and entrepreneurship. First Gathering, 30 January 2027 at 11:30, Beseder Gallery. Participation fee: 350 CZK.';
+  const title=registration?'Apply for JYP Prague Networking Brunch · 30 January 2027':'JYP Prague · Networking Brunch | 30 January 2027';
+  const description='Jewish professional network in Prague for people aged 25–40: business, finance, technology and entrepreneurship. Networking Brunch, 30 January 2027 at 11:30. Participation fee: 350 CZK.';
   return assets.html
     .replaceAll('__PAGE_TITLE__',title)
     .replaceAll('__PAGE_DESCRIPTION__',description)

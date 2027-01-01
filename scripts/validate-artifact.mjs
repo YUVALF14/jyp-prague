@@ -54,7 +54,10 @@ try {
     assert.ok(html.includes('DTSTART:20270130T103000Z'));
     assert.ok(html.includes('Participation fee'));
     assert.ok(html.includes('350 CZK'));
-    assert.ok(html.includes('Beseder Gallery'));
+    assert.ok(!html.includes('Beseder Gallery'));
+    assert.ok(html.includes('Networking Brunch'));
+    assert.ok(html.includes('type="hidden" name="attendance"'));
+    assert.ok(!html.includes('Availability on 30 January')); 
     assert.ok(!html.includes('31 January 2027'));
     for (const field of ['name','email','profession','workplace','sector','attendance']) {
       assert.ok(html.includes('name="' + field + '"'), 'Missing registration field: ' + field);

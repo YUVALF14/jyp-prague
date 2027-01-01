@@ -3,8 +3,8 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, copyFileSy
 import { join } from 'node:path';
 const origin = 'https://jypprague.cz';
 const registration = 'https://jyp-prague-jan31.lapid-2426.chatgpt.site/register';
-const description = 'Jewish professional network in Prague: business, finance, technology and entrepreneurship. First Gathering, 30 January 2027 at 11:30, Beseder Gallery. Participation fee: 350 CZK.';
-const title = 'JYP Prague · First Gathering | 30 January 2027';
+const description = 'Jewish professional network in Prague for people aged 25–40: business, finance, technology and entrepreneurship. Networking Brunch, 30 January 2027 at 11:30. Participation fee: 350 CZK.';
+const title = 'JYP Prague · Networking Brunch | 30 January 2027';
 const output = 'pages-dist';
 rmSync(output, { recursive: true, force: true });
 mkdirSync(join(output, 'register'), { recursive: true });
@@ -20,7 +20,7 @@ for (const match of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)) 
 writeFileSync(join(output, 'index.html'), html);
 for (const name of readdirSync('worker')) if (/\.(png|jpe?g|webp|svg|ico)$/i.test(name)) copyFileSync(join('worker', name), join(output, name));
 writeFileSync(join(output, '.nojekyll'), '');
-const application = html.replace('<title>' + title + '</title>', '<title>Apply for JYP Prague · First Gathering</title>')
+const application = html.replace('<title>' + title + '</title>', '<title>Apply for JYP Prague · Networking Brunch</title>')
   .replace('rel="canonical" href="' + origin + '/"', 'rel="canonical" href="' + origin + '/register/"');
 writeFileSync(join(output, 'register', 'index.html'), application);
 writeFileSync(join(output, 'release.txt'), runtimeFingerprint() + '\n');
